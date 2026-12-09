@@ -4,7 +4,6 @@ const { GoogleGenAI } = require("@google/genai");
 
 const app = express();
 app.use(express.json());
-app.use(express.static(path.join(__dirname, "public")));
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
@@ -24,6 +23,10 @@ app.post("/api/interview", async (req, res) => {
     console.error(error);
     res.status(500).json({ error: "AI request failed" });
   }
+});
+
+app.get("*", (req, res) => {
+  res.type("html").sendFile(path.join(__dirname, "MAIN.txt"));
 });
 
 const PORT = process.env.PORT || 3000;
